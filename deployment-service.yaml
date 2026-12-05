@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment # Kubernetes resource kind we are creating
 metadata:
-  name: boardgamem-main-deployment
+  name: boardgame-main-deployment
 spec:
   selector:
     matchLabels:
-      app: boardgamem-main
+      app: boardgame-main
   replicas: 2 # Number of replicas that will be created for this deployment
   template:
     metadata:
       labels:
-        app: boardgamem-main
+        app: boardgame-main
     spec:
       containers:
-        - name: boardgamem-main
+        - name: boardgame-main
           image: vinaykamutam/boardshack:latest # Image that will be used to containers in the cluster
           imagePullPolicy: Always
           ports:
@@ -25,10 +25,10 @@ spec:
 apiVersion: v1 # Kubernetes API version
 kind: Service # Kubernetes resource kind we are creating
 metadata: # Metadata of the resource kind we are creating
-  name: boardgamem-main-ssvc
+  name: boardgame-main-ssvc
 spec:
   selector:
-    app: boardgamem-main
+    app: boardgame-main
   ports:
     - protocol: "TCP"
       port: 8080
